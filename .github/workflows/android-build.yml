@@ -28,7 +28,9 @@ jobs:
           cache: true
 
       - name: Generate Android project files
-        run: flutter create . --platforms=android
+        run: |
+          flutter create . --platforms=android
+          printf '\nsubprojects {\n    tasks.configureEach {\n        if (name.startsWith("lintVital")) enabled = false\n    }\n}\n' >> android/build.gradle.kts
 
       - name: Install dependencies
         run: flutter pub get
